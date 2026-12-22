@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aura Player</string>
+    <string name="title_activity_main">Aura Player</string>
+    <string name="package_name">app.aura.player</string>
+    <string name="custom_url_scheme">app.aura.player</string>
+</resources>

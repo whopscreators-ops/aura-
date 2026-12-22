@@ -1,0 +1,19 @@
+{
+  "name": "Aura Player",
+  "short_name": "Aura",
+  "description": "Hi-res music player with Spotify, offline downloads and a full audio lab",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07070c",
+  "theme_color": "#07070c",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "file_handlers": [{ "action": "./", "accept": { "audio/*": [".flac", ".mp3", ".m4a", ".ogg", ".opus", ".wav", ".aac"] } }],
+  "shortcuts": [{ "name": "Audio Lab", "url": "./#lab" }, { "name": "Library", "url": "./#library" }]
+}

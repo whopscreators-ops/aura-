@@ -1,0 +1,23 @@
+{
+  "name": "aura-player",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aura Player - hi-res music player with Spotify, offline downloads and a full audio lab",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --serve",
+    "android:sync": "npm run build && npx cap sync android"
+  },
+  "license": "GPL-3.0-only",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/browser": "^9.0.2",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/filesystem": "^9.0.0"
+  }
+}

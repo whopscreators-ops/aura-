@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#07070c">
+<meta name="description" content="Aura Player - hi-res music player with Spotify, offline downloads and a full audio lab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Aura Player</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"><canvas id="bgc"></canvas></div>
+<div id="app">
+  <aside id="side"></aside>
+  <main id="view" aria-live="polite"></main>
+</div>
+<div id="mini"></div>
+<nav id="dock"></nav>
+<section id="sheet" aria-label="Now playing"></section>
+<script type="module" src="app.js"></script>
+</body>
+</html>

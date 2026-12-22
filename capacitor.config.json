@@ -1,0 +1,8 @@
+{
+  "appId": "app.aura.player",
+  "appName": "Aura Player",
+  "webDir": "dist",
+  "backgroundColor": "#07070c",
+  "android": { "allowMixedContent": false, "backgroundColor": "#07070c" },
+  "plugins": { "Browser": {} }
+}
