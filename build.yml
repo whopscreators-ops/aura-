@@ -1,0 +1,58 @@
+name: Build Aura Player (APK + web)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+      - name: Build APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AuraPlayer.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: AuraPlayer-apk, path: AuraPlayer.apk }
+      - name: Publish rolling release (direct download link)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete latest --cleanup-tag -y || true
+          gh release create latest AuraPlayer.apk --title "Aura Player (latest build)" \
+            --notes "Download AuraPlayer.apk on your phone, open it and allow installing from this source." --target "${{ github.sha }}"
+
+  web:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4
